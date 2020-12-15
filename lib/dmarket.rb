@@ -13,7 +13,7 @@ module Bot
     end
 
     def start
-      processing_buy_items
+      get_user_info
     end
 
     private
@@ -109,7 +109,15 @@ module Bot
     end
 
     def buy_percent
-      2
+      1.4
+    end
+
+    def get_user_info
+      @req_method = 'GET'
+      @api_url_path = "/account/v1/user"
+      @body = ''
+
+      p get(dm_url, headers)
     end
 
     def get(url, headers = nil)
